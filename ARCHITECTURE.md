@@ -1,6 +1,6 @@
-# BLACKBOX Ecosystem — Architecture & Implementation Plan (Phase 0)
+# BLACKBOX Ecosystem — Architecture & Implementation Plan
 
-> **Status:** Phase 0 (Architecture & Planning) — awaiting approval before Phase 1 implementation.
+> **Status:** Phase 1 (Foundation & Setup) complete — ready for Phase 2 (Interface & Dashboard).
 
 ---
 
@@ -33,16 +33,22 @@ blackbox-ecosystem/
 ├── .gitignore
 ├── .github/
 │   └── PULL_REQUEST_TEMPLATE.md
+├── docker-compose.yml                 # Local PostgreSQL 16 service
 ├── docs/
 │   └── architecture.md
 ├── frontend/                          # React + TypeScript + Vite + Tailwind CSS
 │   ├── .env.example
+│   ├── index.html
 │   ├── package.json
+│   ├── postcss.config.js
 │   ├── tsconfig.json
 │   ├── tailwind.config.ts
+│   ├── vite.config.ts
 │   └── src/
 │       ├── main.tsx
 │       ├── App.tsx
+│       ├── index.css
+│       ├── vite-env.d.ts
 │       ├── app/
 │       │   ├── router.tsx             # Public & protected routes
 │       │   ├── AuthContext.tsx        # JWT session & current user state
@@ -51,7 +57,8 @@ blackbox-ecosystem/
 │       │   ├── ui/                    # Reusable buttons, cards, badges, modals, states
 │       │   └── charts/                # Recharts wrappers
 │       ├── services/
-│       │   ├── apiClient.ts           # Typed fetch/axios wrapper + auth header + error normalization
+│       │   ├── apiClient.ts           # Typed fetch wrapper + auth header + error normalization
+│       │   ├── healthService.ts       # Phase 1 /api/v1/health client
 │       │   ├── authService.ts
 │       │   └── progressService.ts
 │       ├── pages/
@@ -94,6 +101,7 @@ blackbox-ecosystem/
         │   └── mastery_service.py     # Measurable skill/concept mastery & recommendations
         ├── api/
         │   └── v1/
+        │       ├── router.py          # Versioned v1 API router
         │       ├── health.py
         │       ├── auth.py
         │       ├── users.py
@@ -231,6 +239,7 @@ All endpoints are prefixed with `/api/v1`. Protected routes require `Authorizati
 | Method | Endpoint | Auth | Purpose |
 |--------|----------|------|---------|
 | `GET` | `/health` | Public | Verify API & PostgreSQL connectivity (`SELECT 1`) |
+| `GET` | `/health/ready` | Public | Readiness probe returning `503` when DB is unreachable |
 | `POST` | `/auth/register` | Public | Create user account + return JWT |
 | `POST` | `/auth/login` | Public | Verify credentials + return JWT |
 | `GET` | `/auth/me` | Protected | Fetch current student profile |
