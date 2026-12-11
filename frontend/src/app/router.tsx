@@ -7,7 +7,7 @@ import { DashboardPage } from "../pages/DashboardPage";
 import { ProgressPage } from "../pages/ProgressPage";
 import { ProfilePage } from "../pages/ProfilePage";
 import { NotFoundPage } from "../pages/NotFoundPage";
-import { InvestigateLandingPage } from "../modules/investigate/InvestigateLandingPage";
+import { InvestigatePage } from "../modules/investigate/InvestigatePage";
 import { WhatIfLandingPage } from "../modules/what-if/WhatIfLandingPage";
 import { ExploreLandingPage } from "../modules/explore/ExploreLandingPage";
 import { LabLandingPage } from "../modules/lab/LabLandingPage";
@@ -32,7 +32,7 @@ export const router = createBrowserRouter([
       { path: "/dashboard", element: <DashboardPage /> },
       { path: "/progress", element: <ProgressPage /> },
       { path: "/profile", element: <ProfilePage /> },
-      { path: "/modules/investigate", element: <InvestigateLandingPage /> },
+      { path: "/modules/investigate", element: <InvestigatePage /> },
       { path: "/modules/what-if", element: <WhatIfLandingPage /> },
       { path: "/modules/explore", element: <ExploreLandingPage /> },
       { path: "/modules/lab", element: <LabLandingPage /> },

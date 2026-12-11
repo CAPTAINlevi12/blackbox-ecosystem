@@ -1,6 +1,6 @@
 # BLACKBOX Ecosystem — Architecture & Implementation Plan
 
-> **Status:** Phase 3 (Authentication & Shared Services) complete — ready for Phase 4 (BLACKBOX Investigate).
+> **Status:** Phase 4 (BLACKBOX Investigate) complete — ready for Phase 5 (BLACKBOX What If?).
 
 ---
 
@@ -74,7 +74,7 @@ blackbox-ecosystem/
 │       │   └── NotFoundPage.tsx
 │       └── modules/                   # Module-isolated directories for parallel team ownership
 │           ├── shared/                # Reusable ModuleLandingTemplate
-│           ├── investigate/
+│           ├── investigate/           # InvestigatePage, TelemetryPanel, Workbench, IncidentReportView
 │           ├── what-if/
 │           ├── explore/
 │           ├── lab/
@@ -116,7 +116,7 @@ blackbox-ecosystem/
         │       ├── users.py
         │       └── progress.py
         └── modules/                   # Module-isolated routers, engines, scenarios & prompts
-            ├── investigate/           # router.py, scenarios.py, evaluator.py, prompts.py
+            ├── investigate/           # router.py, schemas.py, scenarios.py, evaluator.py, prompts.py
             ├── what_if/               # router.py, calculators.py, prompts.py
             ├── explore/               # router.py, prompts.py
             ├── lab/                   # router.py, circuit_solver.py, challenges.py, prompts.py
@@ -272,6 +272,7 @@ All endpoints are prefixed with `/api/v1`. Protected routes require `Authorizati
 |--------|----------|------|---------|
 | `GET` | `/investigate/scenarios` | Protected | List available incident scenarios |
 | `GET` | `/investigate/scenarios/{scenario_id}` | Protected | Fetch controlled logs, network metrics, alerts & timeline events |
+| `POST` | `/investigate/scenarios/{scenario_id}/explain` | Protected | Generate AI scenario briefing & investigation tips |
 | `POST` | `/investigate/sessions/{session_id}/hint` | Protected | Generate contextual AI hint grounded in collected evidence |
 | `POST` | `/investigate/sessions/{session_id}/submit` | Protected | Deterministically score root cause + evidence, then generate AI evaluation & incident report |
 

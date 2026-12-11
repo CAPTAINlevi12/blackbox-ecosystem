@@ -89,7 +89,7 @@ npm run build
 - [x] **Phase 1:** Foundation and setup
 - [x] **Phase 2:** Dashboard and UI
 - [x] **Phase 3:** Authentication and shared services
-- [ ] **Phase 4:** Investigate
+- [x] **Phase 4:** Investigate
 - [ ] **Phase 5:** What If?
 - [ ] **Phase 6:** Explore
 - [ ] **Phase 7:** Lab
