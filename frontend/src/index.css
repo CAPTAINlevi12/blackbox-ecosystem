@@ -5,3 +5,27 @@
 :root {
   color-scheme: dark;
 }
+
+@layer base {
+  body {
+    @apply bg-blackbox-bg text-slate-100 antialiased selection:bg-blackbox-blue/30 selection:text-white;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07090e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f273b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}

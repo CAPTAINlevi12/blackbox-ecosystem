@@ -1,6 +1,6 @@
 # BLACKBOX Ecosystem — Architecture & Implementation Plan
 
-> **Status:** Phase 1 (Foundation & Setup) complete — ready for Phase 2 (Interface & Dashboard).
+> **Status:** Phase 2 (Interface & Dashboard) complete — ready for Phase 3 (Authentication & Shared Services).
 
 ---
 
@@ -54,8 +54,11 @@ blackbox-ecosystem/
 │       │   ├── AuthContext.tsx        # JWT session & current user state
 │       │   └── Layout.tsx             # Dark-theme shell, sidebar, topbar
 │       ├── components/
-│       │   ├── ui/                    # Reusable buttons, cards, badges, modals, states
-│       │   └── charts/                # Recharts wrappers
+│       │   ├── ui/                    # Reusable buttons, cards, badges, module icons, health pill
+│       │   └── charts/                # Recharts wrappers (Phase 5+)
+│       ├── data/
+│       │   ├── modules.ts             # Canonical 5-module metadata & visual tokens
+│       │   └── mockStudent.ts         # Phase 2 UI preview data (replaced by Phase 3/9 APIs)
 │       ├── services/
 │       │   ├── apiClient.ts           # Typed fetch wrapper + auth header + error normalization
 │       │   ├── healthService.ts       # Phase 1 /api/v1/health client
@@ -67,8 +70,10 @@ blackbox-ecosystem/
 │       │   ├── RegisterPage.tsx
 │       │   ├── DashboardPage.tsx
 │       │   ├── ProfilePage.tsx
-│       │   └── ProgressPage.tsx
+│       │   ├── ProgressPage.tsx
+│       │   └── NotFoundPage.tsx
 │       └── modules/                   # Module-isolated directories for parallel team ownership
+│           ├── shared/                # Reusable ModuleLandingTemplate
 │           ├── investigate/
 │           ├── what-if/
 │           ├── explore/
