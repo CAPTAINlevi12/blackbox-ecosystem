@@ -27,6 +27,20 @@ cd blackbox-ecosystem
 
 > **Access note:** This repository starts as **Private** so only invited team members can view and push. If you don't have access yet, ask the repo owner (`CAPTAINlevi12`) to add your GitHub username under **Settings → Collaborators**, then accept the email/GitHub invite.
 
-### 2. Collaboration workflow
-See [CONTRIBUTING.md](CONTRIBUTING.md) for our branching strategy, module ownership guidelines, and PR checklist.
-See [docs/architecture.md](docs/architecture.md) for the module overview and cross-module integration notes.
+### 2. Collaboration workflow & Architecture
+- See [ARCHITECTURE.md](ARCHITECTURE.md) for the complete Phase 0 system architecture, database schema, API design, and tech stack.
+- See [CONTRIBUTING.md](CONTRIBUTING.md) for our branching strategy, module ownership guidelines, and PR checklist.
+- See [docs/architecture.md](docs/architecture.md) for the concise module overview and cross-module concept flow.
+
+### 3. Development Progress Tracker
+- [x] **Phase 0:** Architecture and planning ([ARCHITECTURE.md](ARCHITECTURE.md))
+- [ ] **Phase 1:** Foundation and setup
+- [ ] **Phase 2:** Dashboard and UI
+- [ ] **Phase 3:** Authentication and shared services
+- [ ] **Phase 4:** Investigate
+- [ ] **Phase 5:** What If?
+- [ ] **Phase 6:** Explore
+- [ ] **Phase 7:** Lab
+- [ ] **Phase 8:** Construct
+- [ ] **Phase 9:** Unified AI learning engine
+- [ ] **Phase 10:** Integration and deployment
