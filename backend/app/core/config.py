@@ -1,4 +1,5 @@
 from functools import lru_cache
+import secrets
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -14,7 +15,12 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
     jwt_secret_key: str = ""
+    jwt_algorithm: str = "HS256"
+    jwt_expire_minutes: int = 1440
+
     gemini_api_key: str = ""
+    gemini_model: str = "gemini-2.5-flash"
+    ai_timeout_seconds: float = 15.0
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -27,6 +33,18 @@ class Settings(BaseSettings):
     def cors_origins_list(self) -> list[str]:
         """Parse comma-separated CORS origins cleanly."""
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    @property
+    def effective_jwt_secret(self) -> str:
+        """Return configured JWT secret or an ephemeral dev-only key."""
+        if self.jwt_secret_key and self.jwt_secret_key != "replace-with-a-secure-random-secret":
+            return self.jwt_secret_key
+        if self.app_env.lower() == "production":
+            raise RuntimeError("JWT_SECRET_KEY must be set in production")
+        return _DEV_EPHEMERAL_SECRET
+
+
+_DEV_EPHEMERAL_SECRET = secrets.token_urlsafe(32)
 
 
 @lru_cache

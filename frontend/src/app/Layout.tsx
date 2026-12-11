@@ -23,11 +23,11 @@ const CORE_NAV = [
 
 export function Layout() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { student, signOutPreview } = useAuth();
+  const { student, isLiveSession, signOut } = useAuth();
   const navigate = useNavigate();
 
   const handleSignOut = () => {
-    signOutPreview();
+    signOut();
     navigate("/login");
   };
 
@@ -189,6 +189,9 @@ export function Layout() {
           </div>
 
           <div className="flex items-center gap-3">
+            <span className="hidden md:inline-flex items-center rounded-full border border-blackbox-border bg-blackbox-surface px-2.5 py-1 text-[11px] font-medium text-slate-300">
+              {isLiveSession ? "JWT Authenticated" : "Preview Session"}
+            </span>
             <div className="hidden sm:block">
               <SystemHealthPill compact />
             </div>

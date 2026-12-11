@@ -1,29 +1,43 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Check, Mail, ShieldCheck, User } from "lucide-react";
 import { useAuth } from "../app/AuthContext";
 import { Badge } from "../components/ui/Badge";
 import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
-import type { StudentProfilePreview } from "../data/mockStudent";
+import type { LearningLevel } from "../services/authService";
 
 export function ProfilePage() {
-  const { student, updateProfilePreview } = useAuth();
+  const { student, isLiveSession, updateProfileData } = useAuth();
   const [fullName, setFullName] = useState(student.fullName);
   const [username, setUsername] = useState(student.username);
-  const [learningLevel, setLearningLevel] = useState<StudentProfilePreview["learningLevel"]>(
-    student.learningLevel
-  );
+  const [learningLevel, setLearningLevel] = useState<LearningLevel>(student.learningLevel);
+  const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSave = (e: FormEvent) => {
+  useEffect(() => {
+    setFullName(student.fullName);
+    setUsername(student.username);
+    setLearningLevel(student.learningLevel);
+  }, [student]);
+
+  const handleSave = async (e: FormEvent) => {
     e.preventDefault();
-    updateProfilePreview({
-      fullName: fullName.trim() || student.fullName,
-      username: username.trim() || student.username,
-      learningLevel,
-    });
-    setSaved(true);
-    window.setTimeout(() => setSaved(false), 2500);
+    setSaving(true);
+    setError(null);
+    try {
+      await updateProfileData({
+        fullName: fullName.trim() || student.fullName,
+        username: username.trim() || student.username,
+        learningLevel,
+      });
+      setSaved(true);
+      window.setTimeout(() => setSaved(false), 2500);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to save profile changes.");
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -62,11 +76,14 @@ export function ProfilePage() {
           <div className="mt-6 border-t border-blackbox-border pt-4 text-xs text-slate-400">
             <div className="flex items-center gap-2 text-slate-300">
               <ShieldCheck className="h-4 w-4 text-emerald-400" />
-              <span>Phase 2 local preview state</span>
+              <span>
+                {isLiveSession ? "Synced with PostgreSQL (JWT)" : "Local UI preview session"}
+              </span>
             </div>
             <p className="mt-1 leading-relaxed">
-              Changes update the active UI session immediately. Database persistence is wired
-              in Phase 3 (`PATCH /api/v1/users/me`).
+              {isLiveSession
+                ? "Updates persist directly via PATCH /api/v1/users/me."
+                : "Sign in or register with a live PostgreSQL database to persist edits."}
             </p>
           </div>
         </Card>
@@ -74,7 +91,7 @@ export function ProfilePage() {
         <Card className="p-6 lg:col-span-2">
           <h2 className="text-lg font-semibold text-white">Profile Preferences</h2>
 
-          <form onSubmit={handleSave} className="mt-5 space-y-4">
+          <form onSubmit={(e) => void handleSave(e)} className="mt-5 space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label className="block text-xs font-medium text-slate-300">Full Name</label>
@@ -106,9 +123,7 @@ export function ProfilePage() {
               </label>
               <select
                 value={learningLevel}
-                onChange={(e) =>
-                  setLearningLevel(e.target.value as StudentProfilePreview["learningLevel"])
-                }
+                onChange={(e) => setLearningLevel(e.target.value as LearningLevel)}
                 className="mt-1.5 w-full rounded-xl border border-blackbox-border bg-blackbox-bg px-3 py-2.5 text-sm text-white outline-none focus:border-blackbox-blue"
               >
                 <option value="Beginner">Beginner</option>
@@ -117,8 +132,16 @@ export function ProfilePage() {
               </select>
             </div>
 
+            {error && (
+              <p className="rounded-lg border border-rose-500/30 bg-rose-950/30 px-3 py-2 text-xs text-rose-300">
+                {error}
+              </p>
+            )}
+
             <div className="flex items-center gap-3 pt-2">
-              <Button type="submit">Save Changes</Button>
+              <Button type="submit" disabled={saving}>
+                {saving ? "Saving..." : "Save Changes"}
+              </Button>
               {saved && (
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400">
                   <Check className="h-4 w-4" />

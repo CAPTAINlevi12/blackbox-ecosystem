@@ -1,0 +1,43 @@
+from app.schemas.auth import (
+    LoginRequest,
+    RegisterRequest,
+    TokenResponse,
+    UserResponse,
+    UserUpdateRequest,
+)
+from app.schemas.progress import (
+    AIStatusResponse,
+    ActivityHistoryItem,
+    ActivityHistoryResponse,
+    ConceptMasteryResponse,
+    EvaluationResultCreateRequest,
+    EvaluationResultResponse,
+    ProgressSummaryResponse,
+    RecommendationItem,
+    SessionCreateRequest,
+    SessionResponse,
+    SessionUpdateRequest,
+    SimulationRunCreateRequest,
+    SimulationRunResponse,
+)
+
+__all__ = [
+    "AIStatusResponse",
+    "ActivityHistoryItem",
+    "ActivityHistoryResponse",
+    "ConceptMasteryResponse",
+    "EvaluationResultCreateRequest",
+    "EvaluationResultResponse",
+    "LoginRequest",
+    "ProgressSummaryResponse",
+    "RecommendationItem",
+    "RegisterRequest",
+    "SessionCreateRequest",
+    "SessionResponse",
+    "SessionUpdateRequest",
+    "SimulationRunCreateRequest",
+    "SimulationRunResponse",
+    "TokenResponse",
+    "UserResponse",
+    "UserUpdateRequest",
+]

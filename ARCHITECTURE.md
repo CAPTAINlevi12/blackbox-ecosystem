@@ -1,6 +1,6 @@
 # BLACKBOX Ecosystem — Architecture & Implementation Plan
 
-> **Status:** Phase 2 (Interface & Dashboard) complete — ready for Phase 3 (Authentication & Shared Services).
+> **Status:** Phase 3 (Authentication & Shared Services) complete — ready for Phase 4 (BLACKBOX Investigate).
 
 ---
 
@@ -94,6 +94,7 @@ blackbox-ecosystem/
         │   ├── security.py            # Password hashing (bcrypt) & JWT creation/verification
         │   └── exceptions.py          # Standardized JSON error responses
         ├── models/                    # SQLAlchemy ORM models
+        │   ├── base_types.py          # Portable UUID/JSONB column types & UTC helpers
         │   ├── user.py
         │   ├── concept.py
         │   ├── session.py
@@ -102,8 +103,11 @@ blackbox-ecosystem/
         ├── schemas/                   # Pydantic v2 request/response schemas
         ├── services/                  # Shared backend services
         │   ├── ai_service.py          # Reusable Gemini API client (structured JSON, retries, fallback)
-        │   ├── session_service.py     # LearningSession lifecycle
-        │   └── mastery_service.py     # Measurable skill/concept mastery & recommendations
+        │   ├── session_service.py     # LearningSession & SimulationRun lifecycle
+        │   ├── evaluation_service.py  # Evaluation persistence & mastery triggers
+        │   ├── mastery_service.py     # Measurable skill/concept mastery & recommendations
+        │   ├── history_service.py     # Paginated cross-module learning history
+        │   └── seed_service.py        # Canonical concept & achievement catalog seeding
         ├── api/
         │   └── v1/
         │       ├── router.py          # Versioned v1 API router
@@ -259,6 +263,9 @@ All endpoints are prefixed with `/api/v1`. Protected routes require `Authorizati
 | `GET` | `/progress/recommendations` | Protected | Next suggested module/scenario based on mastery gaps & cross-module links |
 | `POST` | `/sessions` | Protected | Start a learning session for a module + optional `concept_slug` |
 | `PATCH` | `/sessions/{session_id}` | Protected | Save session state or mark completed |
+| `POST` | `/sessions/{session_id}/runs` | Protected | Record simulation run inputs & calculated outputs |
+| `POST` | `/sessions/{session_id}/evaluations` | Protected | Record evaluation score/indicators & update concept mastery |
+| `GET` | `/ai/status` | Protected | Report Gemini availability & model name without exposing API key |
 
 ### Module 01: Investigate
 | Method | Endpoint | Auth | Purpose |

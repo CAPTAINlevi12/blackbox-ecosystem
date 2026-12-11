@@ -7,22 +7,34 @@ import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
 
 export function LoginPage() {
-  const [email, setEmail] = useState("student@blackbox.edu");
-  const [password, setPassword] = useState("demo-password");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const { signInPreview } = useAuth();
+  const { loginWithApi, continuePreviewMode } = useAuth();
   const navigate = useNavigate();
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!email.trim() || !password.trim()) {
       setError("Please enter both your email and password.");
       return;
     }
     setError(null);
-    signInPreview(email);
-    navigate("/dashboard");
+    setSubmitting(true);
+    try {
+      await loginWithApi(email, password);
+      navigate("/dashboard");
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Unable to sign in. Verify your credentials and database connection."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -36,17 +48,17 @@ export function LoginPage() {
             <span className="text-xl font-bold tracking-wider text-white">BLACKBOX</span>
           </Link>
           <div className="mt-3 flex justify-center">
-            <Badge tone="violet">Phase 2 Preview · JWT connects in Phase 3</Badge>
+            <Badge tone="violet">JWT Authentication · FastAPI + PostgreSQL</Badge>
           </div>
         </div>
 
         <Card className="p-6 sm:p-8">
           <h1 className="text-xl font-bold text-white">Sign in to your workspace</h1>
           <p className="mt-1 text-sm text-slate-400">
-            Access your dashboard, modules, and learning progress.
+            Access your dashboard, modules, and saved learning progress.
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <form onSubmit={(e) => void handleSubmit(e)} className="mt-6 space-y-4">
             <div>
               <label className="block text-xs font-medium text-slate-300">Email</label>
               <div className="relative mt-1.5">
@@ -89,11 +101,26 @@ export function LoginPage() {
               </p>
             )}
 
-            <Button type="submit" className="w-full" size="lg">
-              Continue to Dashboard
+            <Button type="submit" className="w-full" size="lg" disabled={submitting}>
+              {submitting ? "Signing in..." : "Sign In"}
               <ArrowRight className="h-4 w-4" />
             </Button>
           </form>
+
+          <div className="mt-4">
+            <Button
+              type="button"
+              variant="secondary"
+              className="w-full"
+              size="sm"
+              onClick={() => {
+                continuePreviewMode(email);
+                navigate("/dashboard");
+              }}
+            >
+              Continue in UI Preview Mode
+            </Button>
+          </div>
 
           <p className="mt-5 text-center text-xs text-slate-400">
             New to BLACKBOX?{" "}

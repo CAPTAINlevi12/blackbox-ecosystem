@@ -53,7 +53,8 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 Copy-Item .env.example .env
-# Edit .env with your PostgreSQL credentials in DATABASE_URL
+# Edit .env with your PostgreSQL credentials in DATABASE_URL, then apply migrations:
+.\.venv\Scripts\alembic.exe upgrade head
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 Health check endpoints:
@@ -87,8 +88,7 @@ npm run build
 - [x] **Phase 0:** Architecture and planning ([ARCHITECTURE.md](ARCHITECTURE.md))
 - [x] **Phase 1:** Foundation and setup
 - [x] **Phase 2:** Dashboard and UI
-- [ ] **Phase 3:** Authentication and shared services
-- [ ] **Phase 3:** Authentication and shared services
+- [x] **Phase 3:** Authentication and shared services
 - [ ] **Phase 4:** Investigate
 - [ ] **Phase 5:** What If?
 - [ ] **Phase 6:** Explore

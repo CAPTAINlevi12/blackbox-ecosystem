@@ -5,29 +5,40 @@ import { useAuth } from "../app/AuthContext";
 import { Badge } from "../components/ui/Badge";
 import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
-import type { StudentProfilePreview } from "../data/mockStudent";
+import type { LearningLevel } from "../services/authService";
 
 export function RegisterPage() {
   const [fullName, setFullName] = useState("");
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [learningLevel, setLearningLevel] =
-    useState<StudentProfilePreview["learningLevel"]>("Intermediate");
+  const [learningLevel, setLearningLevel] = useState<LearningLevel>("Intermediate");
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const { registerPreview } = useAuth();
+  const { registerWithApi } = useAuth();
   const navigate = useNavigate();
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!fullName.trim() || !username.trim() || !email.trim() || password.length < 6) {
       setError("Complete all fields and use a password of at least 6 characters.");
       return;
     }
     setError(null);
-    registerPreview({ fullName, username, email, learningLevel });
-    navigate("/dashboard");
+    setSubmitting(true);
+    try {
+      await registerWithApi({ fullName, username, email, password, learningLevel });
+      navigate("/dashboard");
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Registration failed. Ensure the database is connected."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -41,7 +52,7 @@ export function RegisterPage() {
             <span className="text-xl font-bold tracking-wider text-white">BLACKBOX</span>
           </Link>
           <div className="mt-3 flex justify-center">
-            <Badge tone="blue">Phase 2 UI Preview · Persists in Phase 3</Badge>
+            <Badge tone="blue">Student Registration · PostgreSQL Persistence</Badge>
           </div>
         </div>
 
@@ -51,7 +62,7 @@ export function RegisterPage() {
             Personalize your experiential learning level across all five modules.
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <form onSubmit={(e) => void handleSubmit(e)} className="mt-6 space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label className="block text-xs font-medium text-slate-300">Full Name</label>
@@ -98,9 +109,7 @@ export function RegisterPage() {
               </label>
               <select
                 value={learningLevel}
-                onChange={(e) =>
-                  setLearningLevel(e.target.value as StudentProfilePreview["learningLevel"])
-                }
+                onChange={(e) => setLearningLevel(e.target.value as LearningLevel)}
                 className="mt-1.5 w-full rounded-xl border border-blackbox-border bg-blackbox-bg px-3 py-2.5 text-sm text-white outline-none focus:border-blackbox-blue"
               >
                 <option value="Beginner">Beginner — Guided explanations</option>
@@ -129,8 +138,8 @@ export function RegisterPage() {
               </p>
             )}
 
-            <Button type="submit" className="w-full" size="lg">
-              Create Profile &amp; Enter Dashboard
+            <Button type="submit" className="w-full" size="lg" disabled={submitting}>
+              {submitting ? "Creating account..." : "Create Account & Enter Dashboard"}
               <ArrowRight className="h-4 w-4" />
             </Button>
           </form>
